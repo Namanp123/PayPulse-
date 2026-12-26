@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+BACKEND/vibeathondastm/backend/node_modules/
+BACKEND/vibeathondastm/backend/dist/
+BACKEND/vibeathondastm/backend/data/pglite/

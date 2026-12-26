@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --accent-500: #6366f1;
+  --accent-600: #4f46e5;
+  --accent-700: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+}
+
+/* Accent Color Presets controlled by Settings */
+html[data-accent="indigo"] {
+  --accent-500: #6366f1;
+  --accent-600: #4f46e5;
+  --accent-700: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+}
+html[data-accent="emerald"] {
+  --accent-500: #10b981;
+  --accent-600: #059669;
+  --accent-700: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+}
+html[data-accent="violet"] {
+  --accent-500: #8b5cf6;
+  --accent-600: #7c3aed;
+  --accent-700: #6d28d9;
+  --accent-soft: rgba(124, 58, 237, 0.12);
+}
+html[data-accent="rose"] {
+  --accent-500: #f43f5e;
+  --accent-600: #e11d48;
+  --accent-700: #be123c;
+  --accent-soft: rgba(225, 29, 72, 0.12);
+}
+html[data-accent="amber"] {
+  --accent-500: #f59e0b;
+  --accent-600: #d97706;
+  --accent-700: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.14);
+}
+html[data-accent="sky"] {
+  --accent-500: #0ea5e9;
+  --accent-600: #0284c7;
+  --accent-700: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+}
+
+/* Font Size Scaling controlled by Settings */
+html[data-font-size="sm"] {
+  font-size: 14px;
+}
+html[data-font-size="md"] {
+  font-size: 16px;
+}
+html[data-font-size="lg"] {
+  font-size: 17.5px;
+}
+html[data-font-size="xl"] {
+  font-size: 19px;
+}
+
+/* Apply Accent Color dynamically to primary indigo buttons/highlights */
+.bg-indigo-600 {
+  background-color: var(--accent-600) !important;
+}
+.hover\:bg-indigo-700:hover {
+  background-color: var(--accent-700) !important;
+}
+.text-indigo-600 {
+  color: var(--accent-600) !important;
+}
+.text-indigo-700 {
+  color: var(--accent-700) !important;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  button {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      color 0.2s ease;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+
+/* Smooth Ambient Mesh Animations (inspired by frosted banking/fintech UI) */
+@keyframes auroraDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 6%, 0) scale(1.12);
+  }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-6%, -5%, 0) scale(0.95);
+  }
+}
+
+@keyframes auroraDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.1);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-aurora-a {
+  animation: auroraDriftA 18s ease-in-out infinite;
+}
+.animate-aurora-b {
+  animation: auroraDriftB 22s ease-in-out infinite;
+}
+.animate-aurora-c {
+  animation: auroraDriftC 26s ease-in-out infinite;
+}
+.animate-page-in {
+  animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reduced motion support */
+html[data-reduced-motion="true"] .animate-aurora-a,
+html[data-reduced-motion="true"] .animate-aurora-b,
+html[data-reduced-motion="true"] .animate-aurora-c,
+html[data-reduced-motion="true"] .animate-page-in {
+  animation: none !important;
+}
+
+/* Frosted glass card polish over live background */
+.glass-surface .bg-white {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dark.glass-surface .bg-white,
+.dark .glass-surface .bg-white {
+  background-color: rgba(15, 23, 42, 0.78) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Compact density option */
+html[data-density="compact"] main {
+  padding: 1rem !important;
+}
+
+/* Global Dark Mode Surface & Text Polish */
+.dark body {
+  background-color: #020617;
+  color: #f1f5f9;
+}
+
+.dark .bg-slate-50 {
+  background-color: transparent !important;
+}
+
+.dark .bg-slate-50\/70 {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+}
+
+.dark .bg-white {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(15, 23, 42, 0.86) !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-300 {
+  border-color: rgba(51, 65, 85, 0.7) !important;
+}
+
+.dark .border-slate-100,
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(30, 41, 59, 0.85) !important;
+}
+
+.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: rgba(2, 6, 23, 0.85);
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+.dark input:disabled,
+.dark select:disabled,
+.dark textarea:disabled {
+  background-color: #1e293b;
+  color: #64748b;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/70:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: #1e293b !important;
+}
+
+/* Soft dark-mode tints */
+.dark .bg-indigo-50,
+.dark .bg-indigo-50\/70,
+.dark .bg-indigo-50\/50,
+.dark .bg-indigo-50\/30 {
+  background-color: rgba(79, 70, 229, 0.16) !important;
+}
+
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/70,
+.dark .bg-emerald-50\/30 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+.dark .bg-rose-50,
+.dark .bg-rose-50\/70 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+
+.dark .bg-sky-50,
+.dark .bg-sky-50\/70 {
+  background-color: rgba(14, 165, 233, 0.14) !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+.dark .bg-violet-50 {
+  background-color: rgba(139, 92, 246, 0.14) !important;
+}
+
+.dark .text-indigo-900,
+.dark .text-indigo-950,
+.dark .text-indigo-800 {
+  color: #c7d2fe !important;
+}
+
+.dark .text-emerald-900,
+.dark .text-emerald-800 {
+  color: #a7f3d0 !important;
+}
+
+.dark .text-amber-900,
+.dark .text-amber-950 {
+  color: #fde68a !important;
+}
+
+.dark .text-rose-900,
+.dark .text-rose-800 {
+  color: #fecdd3 !important;
+}
+
+.dark .text-sky-900 {
+  color: #bae6fd !important;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print-friendly payslip styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-payslip,
+  #printable-payslip * {
+    visibility: visible;
+  }
+  #printable-payslip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
